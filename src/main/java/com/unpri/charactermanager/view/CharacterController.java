@@ -74,4 +74,41 @@ public class CharacterController {
         statusLabel.setText("Character data loaded successfully");
     }
 
+    @FXML
+    private void handleSave() {
+        String name = nameField.getText();
+
+        CharacterType type = typeCombo.getValue();
+
+        int level = levelSpinner.getValue();
+
+        try {
+            com.unpri.charactermanager.model.Character character =
+                new com.unpri.charactermanager.model.Character(
+                    name, type, level
+                );
+
+            boolean added = manager.addCharacter(character);
+
+            if (added) {
+                messageLabel.setText("Character saved successfully!");
+                refreshList();
+                handleReset();
+            } else {
+                messageLabel.setText("Character name already exists!");
+            }
+
+        } catch (IllegalArgumentException e) {
+            messageLabel.setText(e.getMessage());
+        }
+    }
+
+    @FXML
+    private void handleReset() {
+        nameField.clear();
+        typeCombo.getSelectionModel().clearSelection();
+        levelSpinner.getValueFactory().setValue(1);
+        messageLabel.setText("");
+    }
+
 }
