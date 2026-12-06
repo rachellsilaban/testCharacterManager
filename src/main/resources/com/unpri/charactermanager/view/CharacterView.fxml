@@ -65,6 +65,20 @@
                 <Label text="Character Collection"
                        style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
 
+                <HBox spacing="20">
+                    <VBox spacing="5">
+                        <Label text="Total Characters"/>
+                        <Label fx:id="countLabel" text="0"
+                               style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Average Level"/>
+                        <Label fx:id="avgLevelLabel" text="0.0"
+                               style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                    </VBox>
+                </HBox>
+
                 <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
                     <content>
                         <VBox fx:id="cardsBox" spacing="10">
@@ -79,5 +93,14 @@
             </VBox>
         </HBox>
     </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="12" right="20" bottom="12" left="20"/>
+            </padding>
+            <Label fx:id="statusLabel" text="Ready - Character Manager v0.7"/>
+        </HBox>
+    </bottom>
 
 </BorderPane>
