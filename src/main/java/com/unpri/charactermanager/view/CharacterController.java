@@ -51,7 +51,6 @@ public class CharacterController {
         statusLabel.setText("Ready - Character Manager v0.7");
     }
 
-    
     public void setManager(CharacterManager manager) {
         this.manager = manager;
         refreshList();
@@ -77,9 +76,7 @@ public class CharacterController {
     @FXML
     private void handleSave() {
         String name = nameField.getText();
-
         CharacterType type = typeCombo.getValue();
-
         int level = levelSpinner.getValue();
 
         try {
@@ -110,5 +107,4 @@ public class CharacterController {
         levelSpinner.getValueFactory().setValue(1);
         messageLabel.setText("");
     }
-
 }
