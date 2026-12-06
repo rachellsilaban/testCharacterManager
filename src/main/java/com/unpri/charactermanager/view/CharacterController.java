@@ -101,6 +101,11 @@ public class CharacterController {
 
     @FXML
     private void handleSave() {
+        if (manager == null) {
+            messageLabel.setText("Character Manager is not ready!");
+            return;
+        }
+
         String name = nameField.getText();
         CharacterType type = typeCombo.getValue();
         int level = levelSpinner.getValue();
