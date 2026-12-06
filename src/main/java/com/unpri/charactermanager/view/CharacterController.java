@@ -1,0 +1,57 @@
+
+package com.unpri.charactermanager.view;
+
+import com.unpri.charactermanager.model.CharacterManager;
+import com.unpri.charactermanager.model.CharacterType;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.Spinner;
+import javafx.scene.control.SpinnerValueFactory;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
+
+public class CharacterController {
+
+    @FXML
+    private TextField nameField;
+
+    @FXML
+    private ComboBox<CharacterType> typeCombo;
+
+    @FXML
+    private Spinner<Integer> levelSpinner;
+
+    @FXML
+    private Label messageLabel;
+
+    @FXML
+    private VBox cardsBox;
+
+    @FXML
+    private Label countLabel;
+
+    @FXML
+    private Label avgLevelLabel;
+
+    @FXML
+    private Label statusLabel;
+
+    private CharacterManager manager;
+
+    @FXML
+    public void initialize() {
+        typeCombo.getItems().setAll(CharacterType.values());
+
+        levelSpinner.setValueFactory(
+            new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 99, 1)
+        );
+
+        statusLabel.setText("Ready - Character Manager v0.7");
+    }
+
+    public void setManager(CharacterManager manager) {
+        this.manager = manager;
+    }
+}
