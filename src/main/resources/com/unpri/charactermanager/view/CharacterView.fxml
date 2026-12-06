@@ -4,19 +4,24 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.unpri.charactermanager.view.CharacterController">
 
     <top>
-        <Label text="CHARACTER MANAGER"
-               style="-fx-font-size: 22px; -fx-font-weight: bold;"
-               BorderPane.alignment="CENTER">
-            <BorderPane.margin>
-                <Insets top="20" bottom="20"/>
-            </BorderPane.margin>
-        </Label>
+        <VBox alignment="CENTER" spacing="8">
+            <padding>
+                <Insets top="25" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="CHARACTER MANAGER"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+            <Label text="Manage your characters easily"
+                   style="-fx-font-size: 13px; -fx-text-fill: #777777;"/>
+        </VBox>
     </top>
 
     <center>
