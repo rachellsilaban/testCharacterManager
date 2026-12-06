@@ -51,7 +51,27 @@ public class CharacterController {
         statusLabel.setText("Ready - Character Manager v0.7");
     }
 
+    
     public void setManager(CharacterManager manager) {
         this.manager = manager;
+        refreshList();
     }
+
+    @FXML
+    private void refreshList() {
+        if (manager == null) {
+            return;
+        }
+
+        countLabel.setText(
+            String.valueOf(manager.getTotalCharacters())
+        );
+
+        avgLevelLabel.setText(
+            String.format("%.1f", manager.getAverageLevel())
+        );
+
+        statusLabel.setText("Character data loaded successfully");
+    }
+
 }
