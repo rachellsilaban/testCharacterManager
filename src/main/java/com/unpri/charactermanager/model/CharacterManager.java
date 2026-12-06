@@ -45,7 +45,7 @@ public class CharacterManager {
      */
     public Character findByName(String name) {
         for (Character c : characterList) {         // iterasi setiap elemen di list
-            if (c.getName().equals(name)) {          // bandingkan ISI nama, bukan ==
+           if (c.getName().equals(name)) { 
                 return c;                             // langsung kembalikan referensi yang ditemukan
             }
         }
